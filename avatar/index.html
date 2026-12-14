@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HDR-аватарки</title>
+<meta name="robots" content="noindex">
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #fff; color: #111; font: 16px/1.45 system-ui, -apple-system, sans-serif; }
+  main { max-width: 560px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 24px; margin: 0 0 8px; }
+  .hint { background: #f3f4f6; border-radius: 12px; padding: 12px 14px; font-size: 15px; }
+  figure { margin: 18px 0; border: 1px solid #e5e5e5; border-radius: 14px; padding: 12px; }
+  figure img { display: block; width: 100%; max-width: 360px; height: auto; margin: 0 auto; border-radius: 50%; }
+  figcaption { font-size: 14px; color: #444; margin-top: 8px; }
+  figcaption b { color: #111; font-size: 15px; }
+  a { color: #0b57d0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Светящиеся аватарки</h1>
+  <p class="hint">Кольцо и буква на HDR-экране (iPhone, Mac) должны светиться ярче белого фона страницы.
+  Чтобы поставить в Telegram: нажми и подержи картинку → сохранить в Фото → в Telegram выбери её как фото профиля.
+  Если в Фото сохраняется не то — открой ссылку «файл» под картинкой и сохрани оттуда.</p>
+
+  <figure>
+    <img src="avatar-gainmap.jpg" width="1024" height="1024" alt="JPEG с gain map">
+    <figcaption><b>A. JPEG с gain map</b> — как HDR-фото с iPhone. Самый живучий вариант. <a href="avatar-gainmap.jpg" download>файл</a></figcaption>
+  </figure>
+  <figure>
+    <img src="avatar-gainmap.heic" width="1024" height="1024" alt="HEIC с gain map">
+    <figcaption><b>B. HEIC с gain map</b> — родной формат камеры iPhone (в Chrome на компьютере может не открыться). <a href="avatar-gainmap.heic" download>файл</a></figcaption>
+  </figure>
+  <figure>
+    <img src="avatar-pq.jpg" width="1024" height="1024" alt="JPEG с профилем PQ">
+    <figcaption><b>C. JPEG с профилем Rec. 2020 PQ</b> — так сделан логотип Webiz. <a href="avatar-pq.jpg" download>файл</a></figcaption>
+  </figure>
+</main>
+</body>
+</html>
