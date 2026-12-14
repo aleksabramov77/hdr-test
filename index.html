@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HDR-тест</title>
+<meta name="robots" content="noindex">
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #fff; color: #111; font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 24px; margin: 0 0 8px; }
+  p { margin: 8px 0; }
+  .hint { background: #f3f4f6; border-radius: 12px; padding: 12px 14px; font-size: 15px; }
+  .checks { margin: 16px 0; border: 1px solid #ddd; border-radius: 12px; padding: 10px 14px; font-size: 15px; }
+  .checks div { display: flex; justify-content: space-between; gap: 12px; padding: 3px 0; }
+  .yes { color: #0a7d2c; font-weight: 600; } .no { color: #b42318; font-weight: 600; }
+  button { font: inherit; padding: 10px 16px; border-radius: 10px; border: 1px solid #111; background: #111; color: #fff; margin: 4px 0 8px; }
+  .grid { display: grid; gap: 18px; margin-top: 12px; }
+  figure { margin: 0; border: 1px solid #e5e5e5; border-radius: 14px; padding: 12px; }
+  figure img, figure video { display: block; width: 100%; max-width: 640px; height: auto; margin: 0 auto; border-radius: 6px; }
+  figure img.logo { width: 200px; }
+  figcaption { font-size: 14px; color: #444; margin-top: 8px; }
+  figcaption b { color: #111; font-size: 15px; }
+  html.limit * { dynamic-range-limit: standard !important; }
+  .ua { font-size: 12px; color: #666; word-break: break-all; margin-top: 24px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Проверка HDR-картинок</h1>
+  <p class="hint">Фон страницы — обычный белый. Если плитка или её середина <b>светится ярче белого фона</b>, HDR работает в этом браузере.
+  Перед проверкой: яркость экрана не на минимуме, режим энергосбережения выключен. Кнопка ниже выключает HDR — так видна разница.</p>
+
+  <button id="toggle" type="button">Ограничить HDR</button>
+
+  <div class="checks" id="checks"></div>
+
+  <div class="grid">
+    <figure>
+      <img class="logo" src="https://media.licdn.com/dms/image/v2/D4D0BAQGSRHY8BvLjPw/company-logo_200_200/B4DZ_XW0gyIcAE-/0/1786024511900/webizcom_logo?e=2147483647&amp;v=beta&amp;t=CasdHtqYiePslTdVjbBH8gy3h8uqSK_EwLWGAXSfiMU" alt="Логотип Webiz" referrerpolicy="no-referrer">
+      <figcaption><b>1. Логотип Webiz с LinkedIn</b> — JPEG с ICC-профилем Rec. 2020 PQ. Белый фон логотипа должен светиться.</figcaption>
+    </figure>
+    <figure>
+      <img src="pq-icc.jpg" width="640" height="320" alt="JPEG с профилем PQ">
+      <figcaption><b>2. Такой же JPEG + ICC PQ</b> — на HDR-экране фон плитки ≈ белый, середина — максимум яркости. Если вся плитка серая и не светится — браузер свёл её к обычной (SDR).</figcaption>
+    </figure>
+    <figure>
+      <img src="pq-cicp.avif" width="640" height="320" alt="AVIF PQ">
+      <figcaption><b>3. AVIF с PQ (метка CICP)</b> — то же, другой формат. Серая без свечения = HDR не работает.</figcaption>
+    </figure>
+    <figure>
+      <img src="gainmap.avif" width="640" height="320" alt="AVIF с gain map">
+      <figcaption><b>4. AVIF с gain map</b> — на обычном экране середина просто белая с серой рамкой, на HDR — светится.</figcaption>
+    </figure>
+    <figure>
+      <img src="https://people.csail.mit.edu/ericchan/hdr/gain_map_images_iso/01.jpg" alt="Образец JPEG с gain map" referrerpolicy="no-referrer">
+      <figcaption><b>5. JPEG с gain map (Ultra HDR / ISO 21496-1)</b> — фото-образец Эрика Чана (Adobe). Это «родной» формат Android: небо и блики должны быть ярче фона страницы.</figcaption>
+    </figure>
+    <figure>
+      <video src="hdr-pq.mp4" autoplay muted loop playsinline width="640" height="320"></video>
+      <figcaption><b>6. HDR-видео (HEVC 10 бит, PQ)</b> — середина плитки должна светиться. Серая без свечения = HDR-видео не работает.</figcaption>
+    </figure>
+  </div>
+
+  <div class="ua" id="ua"></div>
+</main>
+<script>
+  const mq = q => { try { return matchMedia(q).matches; } catch { return false; } };
+  const rows = [
+    ['Экран HDR для картинок — (dynamic-range: high)', mq('(dynamic-range: high)')],
+    ['Экран HDR для видео — (video-dynamic-range: high)', mq('(video-dynamic-range: high)')],
+    ['Широкий цвет P3 — (color-gamut: p3)', mq('(color-gamut: p3)')],
+    ['Браузер знает dynamic-range-limit', !!(window.CSS && CSS.supports && CSS.supports('dynamic-range-limit', 'standard'))],
+  ];
+  document.getElementById('checks').innerHTML = rows.map(([k, v]) =>
+    `<div><span>${k}</span><span class="${v ? 'yes' : 'no'}">${v ? 'да' : 'нет'}</span></div>`).join('');
+  document.getElementById('ua').textContent = navigator.userAgent;
+  const btn = document.getElementById('toggle');
+  btn.addEventListener('click', () => {
+    const on = document.documentElement.classList.toggle('limit');
+    btn.textContent = on ? 'Вернуть HDR' : 'Ограничить HDR';
+  });
+</script>
+</body>
+</html>
